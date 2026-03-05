@@ -1,0 +1,24 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Disable directory listing
+Options -Indexes
+
+# Don't rewrite assets (CSS, JS, images)
+RewriteCond %{REQUEST_URI} ^/(assets|images|js)/
+RewriteRule .* - [L]
+
+# Allow access to all files
+<IfModule mod_authz_core.c>
+    <FilesMatch "^.*$">
+        Require all granted
+    </FilesMatch>
+</IfModule>
+
+# Don't rewrite existing files or directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# If there's a matching .html file, rewrite it
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
